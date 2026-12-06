@@ -5,6 +5,14 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+### Security
+- kube 5.3 (from 5.1) clears RUSTSEC-2026-0600. That advisory covers kube's `openssl-tls`
+  connector, which k8s-mcp never used (rustls only, OpenSSL banned), so earlier releases are
+  not affected; `cargo deny` failed on it all the same.
+- rmcp 3.12 (from 3.10), without its default features, no longer pulls in the unmaintained
+  `chrono`, so the RUSTSEC-2026-0543 ignore is gone from `deny.toml` (#83). The dev-only copy
+  through `aws-smithy-mocks` went with `cbor-diag` 0.1.13.
+
 ## [1.0.1] - 2026-11-20
 
 ### Changed

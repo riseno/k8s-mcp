@@ -98,17 +98,24 @@ fn audit_dir() -> PathBuf {
     root().join(".dev/audit")
 }
 
+/// Where the node reads its audit policy from: a copy of `xtask/kind/audit-policy.yaml`, made
+/// when the cluster is created. The node mounts this directory, not the repo file: a git
+/// checkout replaces that file, and a single-file bind mount keeps the deleted one, so the API
+/// server cannot start again after a restart (riseno/k8s-mcp#127).
+fn audit_policy_dir() -> PathBuf {
+    root().join(".dev/audit-policy")
+}
+
 /// The kind cluster: one node whose API server writes an audit log of the kind admin's writes
-/// (`xtask/kind/audit-policy.yaml`) to [`audit_dir`], so tests can check what was sent.
+/// (the policy in [`audit_policy_dir`]) to [`audit_dir`], so tests can check what was sent.
 fn kind_config() -> String {
-    let policy = root().join("xtask/kind/audit-policy.yaml");
     format!(
         r#"kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
 nodes:
   - role: control-plane
     extraMounts:
-      - {{hostPath: "{policy}", containerPath: /etc/kubernetes/audit/policy.yaml, readOnly: true}}
+      - {{hostPath: "{policy}", containerPath: /etc/kubernetes/audit, readOnly: true}}
       - {{hostPath: "{log}", containerPath: /var/log/kubernetes/audit}}
     kubeadmConfigPatches:
       # kind renders kubeadm v1beta3 (extraArgs a map) for older node images and v1beta4
@@ -134,7 +141,7 @@ nodes:
             - {{name: audit-log-maxbackup, value: "1"}}
 {volumes}
 "#,
-        policy = policy.display(),
+        policy = audit_policy_dir().display(),
         log = audit_dir().display(),
         volumes = "          extraVolumes:
             - {name: audit-policy, hostPath: /etc/kubernetes/audit, mountPath: /etc/kubernetes/audit, readOnly: true, pathType: DirectoryOrCreate}
@@ -156,6 +163,15 @@ fn kind_up() -> Result<()> {
             );
         }
     } else {
+        std::fs::create_dir_all(audit_policy_dir())?;
+        let policy = root().join("xtask/kind/audit-policy.yaml");
+        std::fs::copy(&policy, audit_policy_dir().join("policy.yaml")).with_context(|| {
+            format!(
+                "copy {} to {}",
+                policy.display(),
+                audit_policy_dir().display()
+            )
+        })?;
         let config = root().join(".dev/kind-config.yaml");
         std::fs::write(&config, kind_config())?;
         // CI passes each matrix image; the default is the newest.

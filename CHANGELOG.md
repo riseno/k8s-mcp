@@ -5,6 +5,12 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- `cargo xtask kind-up`: the node mounts a directory holding a copy of the audit policy
+  (`.dev/audit-policy/`) instead of the repo file, so the kind API server still starts after
+  a git checkout has rewritten `xtask/kind/audit-policy.yaml`. Clusters created before this
+  keep the old mount until they are recreated (#127).
+
 ## [1.0.2] - 2026-12-06
 
 ### Security

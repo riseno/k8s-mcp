@@ -2436,7 +2436,7 @@ dependencies = [
 
 [[package]]
 name = "k8s-mcp-core"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "globset",
  "jiff 0.2.44",
@@ -2458,7 +2458,7 @@ dependencies = [
 
 [[package]]
 name = "k8s-mcp-diagnose"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "jiff 0.2.44",
  "k8s-mcp-core",
@@ -2472,7 +2472,7 @@ dependencies = [
 
 [[package]]
 name = "k8s-mcp-provider"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "k8s-mcp-core",
  "k8s-openapi",
@@ -2482,7 +2482,7 @@ dependencies = [
 
 [[package]]
 name = "k8s-mcp-provider-aks"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "async-trait",
  "azure_core",
@@ -2502,7 +2502,7 @@ dependencies = [
 
 [[package]]
 name = "k8s-mcp-provider-eks"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "aws-config",
  "aws-sdk-cloudwatchlogs",
@@ -2526,7 +2526,7 @@ dependencies = [
 
 [[package]]
 name = "k8s-mcp-provider-gke"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "google-cloud-auth",
  "google-cloud-container-v1",
@@ -2546,7 +2546,7 @@ dependencies = [
 
 [[package]]
 name = "k8s-mcp-server"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "anyhow",
  "assert_cmd",
@@ -2574,7 +2574,7 @@ dependencies = [
 
 [[package]]
 name = "k8s-mcp-testkit"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "http 1.5.0",
  "jiff 0.2.44",
@@ -2589,7 +2589,7 @@ dependencies = [
 
 [[package]]
 name = "k8s-mcp-tools"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "flate2",
  "http 1.5.0",
@@ -4992,7 +4992,7 @@ checksum = "66fee0b777b0f5ac1c69bb06d361268faafa61cd4682ae064a171c16c433e9e4"
 
 [[package]]
 name = "xtask"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "anyhow",
  "serde",

@@ -5,6 +5,8 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-06
+
 ### Security
 - kube 5.3 (from 5.1) clears RUSTSEC-2026-0600. That advisory covers kube's `openssl-tls`
   connector, which k8s-mcp never used (rustls only, OpenSSL banned), so earlier releases are
